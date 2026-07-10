@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>VoiceAI Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+  <div class="container">
+
+ 
+    <div class="card simple-card">
+
+      <form action="/audio_to_text" method="post" enctype="multipart/form-data">
+
+       
+        <div class="upload-wrap">
+          <label for="audio_id" class="upload-btn">
+            upload audio
+          </label>
+
+          <input 
+            type="file" 
+            name="audio_file" 
+            id="audio_id" 
+            accept="audio/*" 
+            required
+            hidden
+          >
+        </div>
+
+       
+        <div class="btn-wrap">
+          <button type="submit" class="generate-btn">
+            generate<br>transcription
+          </button>
+        </div>
+
+       
+        {% if transcript_text %}
+        <div class="result-box">
+          <textarea readonly>{{ transcript_text }}</textarea>
+        </div>
+        {% else %}
+        <div class="result-box placeholder">
+          transcipted text<br>here
+        </div>
+        {% endif %}
+
+      </form>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
